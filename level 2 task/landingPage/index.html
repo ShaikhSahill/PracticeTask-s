@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Landing Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Main Content (Initially hidden) -->
+    <div id="main-content">
+        <header class="hero">
+            <div class="hero-content">
+                <!-- Text content will be populated by the typing animation in script.js -->
+                <h1 class="hero-title"></h1>
+                <p class="hero-subtitle"></p>
+                <button id="cta-button" class="cta-btn">Learn More</button>
+            </div>
+        </header>
+
+        <!-- Hidden section revealed on button click -->
+        <section id="info-section" class="info-section hidden">
+            <div class="info-content">
+                <h2>Our Vision</h2>
+                <p>We believe in creating digital experiences that are not only functional but also beautiful and engaging. Our approach combines cutting-edge technology with elegant design to build solutions that leave a lasting impression.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

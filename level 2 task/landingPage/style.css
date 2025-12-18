@@ -1,0 +1,199 @@
+/* --- General Setup --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #0a0a1a;
+    color: #f0f0f0;
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+/* --- Loading Screen --- */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0a0a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.75s ease, visibility 0.75s ease;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #6a11cb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* --- State after loading is complete --- */
+body.loaded #loader {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#main-content {
+    opacity: 0; /* Hidden initially */
+    transition: opacity 1s ease 0.5s; /* Fade in after loader is gone */
+}
+
+body.loaded #main-content {
+    opacity: 1;
+}
+
+/* --- Hero Section --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 0 20px;
+    background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    min-height: 110px; /* Reserve space to prevent layout shift */
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    min-height: 50px; /* Reserve space */
+}
+
+/* --- Call-to-Action Button --- */
+.cta-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background-image: linear-gradient(to right, #ff416c, #ff4b2b);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 75, 43, 0.6);
+}
+
+/* New click animation class */
+.cta-btn.clicked {
+    animation: button-click-animation 0.4s ease-out;
+}
+
+/* --- Information Section --- */
+.info-section {
+    padding: 80px 20px;
+    background-color: #0f0f22;
+    text-align: center;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out, padding 0.7s ease;
+}
+
+.info-section.visible {
+    max-height: 500px; /* Should be larger than content height */
+    opacity: 1;
+    padding: 80px 20px;
+}
+
+.info-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.info-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #2575fc;
+}
+
+.info-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.hidden {
+    padding: 0 20px; /* Prevent content jump on hide */
+}
+
+
+/* --- Keyframe Animations --- */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Blinking cursor for typing effect */
+.typing-cursor::after {
+    content: '|';
+    display: inline-block;
+    animation: blink 0.7s infinite;
+    font-weight: 300;
+    margin-left: 5px;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Button click animation */
+@keyframes button-click-animation {
+    0% {
+        transform: translateY(-5px) scale(1);
+    }
+    50% {
+        transform: translateY(-5px) scale(0.92);
+        box-shadow: 0 4px 15px rgba(255, 75, 43, 0.3);
+    }
+    100% {
+        transform: translateY(-5px) scale(1);
+    }
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        min-height: 80px;
+    }
+    .hero-subtitle {
+        font-size: 1.1rem;
+        min-height: 80px;
+    }
+}
+

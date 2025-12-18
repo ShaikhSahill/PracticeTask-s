@@ -1,0 +1,163 @@
+/* General Body Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #121828;
+    color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Main Timer Container */
+.timer-container {
+    background: #1e293b;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    color: #cbd5e1;
+}
+
+/* Input Section Styling */
+.timer-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #94a3b8;
+}
+
+.input-group input {
+    width: 80px;
+    padding: 10px;
+    font-size: 1.5rem;
+    text-align: center;
+    background-color: #334155;
+    border: 2px solid #475569;
+    color: #e2e8f0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+/* Hide default number input arrows */
+.input-group input::-webkit-outer-spin-button,
+.input-group input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.input-group input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+}
+
+/* Timer Display Styling */
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #f8fafc;
+    letter-spacing: 2px;
+}
+
+/* End Message Styling */
+.timer-message {
+    font-size: 1.5rem;
+    color: #34d399;
+    font-weight: 500;
+    display: none; /* Hidden by default */
+    margin-bottom: 30px;
+}
+
+/* Control Buttons Styling */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.control-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #f8fafc;
+}
+
+#start-btn {
+    background-color: #22c55e;
+}
+#start-btn:hover {
+    background-color: #16a34a;
+}
+
+#pause-btn {
+    background-color: #f59e0b;
+}
+#pause-btn:hover {
+    background-color: #d97706;
+}
+
+#reset-btn {
+    background-color: #ef4444;
+}
+#reset-btn:hover {
+    background-color: #dc2626;
+}
+
+.control-btn:disabled {
+    background-color: #475569;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .timer-container {
+        padding: 25px;
+    }
+    .title {
+        font-size: 2rem;
+    }
+    .timer-display {
+        font-size: 3rem;
+    }
+    .timer-inputs {
+        gap: 10px;
+    }
+    .input-group input {
+        width: 60px;
+        font-size: 1.2rem;
+    }
+    .timer-controls {
+        flex-direction: column;
+    }
+}
+
